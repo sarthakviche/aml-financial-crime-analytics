@@ -1,6 +1,9 @@
 # AML Financial Crime Analytics
 
 [![CI/CD](https://github.com/sarthakviche/aml-financial-crime-analytics/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/sarthakviche/aml-financial-crime-analytics/actions/workflows/ci-cd.yml)
+[![Release](https://img.shields.io/github/v/release/sarthakviche/aml-financial-crime-analytics)](https://github.com/sarthakviche/aml-financial-crime-analytics/releases)
+![Python](https://img.shields.io/badge/python-3.12-3776AB)
+[![Licence](https://img.shields.io/badge/licence-Apache%202.0-blue)](LICENSE)
 
 Anti-money-laundering analytics on synthetic bank transactions: a data science
 study (five notebooks) and a Streamlit monitoring dashboard, built on the
@@ -9,7 +12,40 @@ study (five notebooks) and a Streamlit monitoring dashboard, built on the
 > All data is synthetic. Alerts and SAR flags are simulation outputs, not proof
 > of real-world financial crime.
 
-![AML overview dashboard](assets/dashboard/01_aml_overview.jpeg)
+![Overview page of the version 2 dashboard](assets/screenshots/v2-overview.png)
+
+## Features
+
+| Page | What it answers |
+|---|---|
+| **Overview** | How much activity is there, and how rare are flagged transfers? |
+| **Alerts** | Which laundering patterns exist, and how did the money move? |
+| **Accounts** | Which accounts have the widest networks and flagged activity? |
+| **Explorer** | Which transfers involve an account? Export them as CSV. |
+| **About** | Where the data comes from and what it cannot tell you |
+
+![Alert review with money-flow graph](assets/screenshots/v2-alerts.png)
+
+## Versions
+
+| Version | Highlights |
+|---|---|
+| [v2.0.0](https://github.com/sarthakviche/aml-financial-crime-analytics/releases/tag/v2.0.0) | Redesigned multi-page interface, Inter typography, alert network graph, account view |
+| [v1.0.0](https://github.com/sarthakviche/aml-financial-crime-analytics/releases/tag/v1.0.0) | Original single-page dashboard, Docker image, CI/CD |
+
+| Version 1 | Version 2 |
+|---|---|
+| ![Version 1](assets/screenshots/v1-dashboard.png) | ![Version 2](assets/screenshots/v2-accounts.png) |
+
+Run any version:
+
+```bash
+git checkout v1.0.0
+docker compose up --build
+```
+
+Return to the latest with `git checkout main`. See the [changelog](CHANGELOG.md)
+for details.
 
 ## Quick start
 
@@ -50,7 +86,9 @@ browser does not stop a workbench, so stop it from the Workbench home page.
 | Path | Contents |
 |---|---|
 | `01_…05_*.ipynb` | Business understanding, cleaning, EDA, modelling, dashboard guide |
-| `AMLSim-master/dashboard.py` | Streamlit dashboard |
+| `AMLSim-master/dashboard.py`, `dashboard_app/` | Streamlit dashboard |
+| `.streamlit/config.toml` | Theme and typography |
+| `assets/` | Screenshots |
 | `AMLSim-master/` | Simulator source (Java and Python) and sample data |
 | `outputs_notebook/` | Tables and figures produced by the notebooks |
 | `tests/` | Dashboard and data-integrity tests |
@@ -90,5 +128,5 @@ deploy-hook URL of the hosting platform.
 ## Licence and attribution
 
 The simulator is IBM AMLSim, licensed under
-[Apache 2.0](AMLSim-master/LICENSE). The dashboard, container setup, pipeline and
+[Apache 2.0](LICENSE). The dashboard, container setup, pipeline and
 analysis notebooks are additions in this repository.

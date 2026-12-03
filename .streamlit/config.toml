@@ -1,0 +1,27 @@
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+linkColor = "#4F46E5"
+borderColor = "#E5E7EB"
+showWidgetBorder = true
+baseRadius = "0.65rem"
+baseFontSize = 15
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+dataframeHeaderBackgroundColor = "#F9FAFB"
+
+[theme.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#E2E8F0"
+borderColor = "#334155"
+primaryColor = "#818CF8"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

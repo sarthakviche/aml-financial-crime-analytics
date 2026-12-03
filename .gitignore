@@ -18,3 +18,6 @@ venv/
 
 # Redundant download; the extracted jar is tracked instead
 AMLSim-master/mason-20.zip
+
+# Local assistant settings
+.claude/

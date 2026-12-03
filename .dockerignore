@@ -3,5 +3,8 @@
 !Dockerfile
 !requirements-dashboard.txt
 !AMLSim-master/dashboard.py
+!AMLSim-master/dashboard_app/**
+!.streamlit/config.toml
+**/__pycache__
 !AMLSim-master/LICENSE
 !AMLSim-master/outputs/sample/**
