@@ -28,6 +28,23 @@ streamlit run AMLSim-master/dashboard.py
 
 Then open http://localhost:8501.
 
+## SAS Viya Workbench
+
+Open a workbench, open its terminal and run (the repository is private, so Git
+needs your GitHub SSH key or token the first time):
+
+```bash
+git clone https://github.com/sarthakviche/aml-financial-crime-analytics.git
+cd aml-financial-crime-analytics
+bash workbench/run.sh
+```
+
+To update later: `git pull && bash workbench/run.sh`.
+
+The workbench is a development environment: the dashboard runs only while the
+workbench is running, and this is not public production hosting. Closing the
+browser does not stop a workbench, so stop it from the Workbench home page.
+
 ## Repository layout
 
 | Path | Contents |
