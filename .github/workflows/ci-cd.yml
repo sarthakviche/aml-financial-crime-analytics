@@ -3,6 +3,7 @@ name: CI/CD
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -96,8 +97,11 @@ jobs:
           done
           docker logs app
           exit 1
+      - name: Render the dashboard inside the container
+        run: |
+          docker exec app python -c "from streamlit.testing.v1 import AppTest; a = AppTest.from_file('dashboard.py', default_timeout=120).run(); assert a.metric and not a.exception and not a.error"
       - name: Log in to GitHub Container Registry
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -111,8 +115,9 @@ jobs:
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha
+            type=semver,pattern={{version}}
       - name: Push image
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && github.event_name != 'pull_request'
         uses: docker/build-push-action@v7
         with:
           context: .

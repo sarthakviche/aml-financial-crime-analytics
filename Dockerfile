@@ -13,7 +13,9 @@ WORKDIR /app
 COPY requirements-dashboard.txt .
 RUN pip install -r requirements-dashboard.txt
 
+COPY .streamlit ./.streamlit
 COPY AMLSim-master/dashboard.py .
+COPY AMLSim-master/dashboard_app ./dashboard_app
 COPY AMLSim-master/outputs/sample ./outputs/sample
 COPY AMLSim-master/LICENSE .
 
