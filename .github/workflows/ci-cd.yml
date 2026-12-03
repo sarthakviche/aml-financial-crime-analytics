@@ -70,9 +70,39 @@ jobs:
             PYTHONPATH=scripts:tests python -m pytest -q -p no:cacheprovider tests/*_test.py
           '
 
+  mlflow-track:
+    name: Train and track model versions (MLflow)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-*.txt
+      - run: pip install -r requirements-ml.txt
+      - name: Train, evaluate, and register model versions
+        env:
+          MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+          MLFLOW_TRACKING_USERNAME: ${{ secrets.MLFLOW_TRACKING_USERNAME }}
+          MLFLOW_TRACKING_PASSWORD: ${{ secrets.MLFLOW_TRACKING_PASSWORD }}
+        run: |
+          python -m ml.train --output-json mlflow-summary.json
+          python -m ml.score --top-k 10
+      - name: Upload MLflow tracking artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-model-registry
+          path: |
+            mlflow-summary.json
+            mlflow.db
+            mlartifacts/
+          if-no-files-found: ignore
+
   docker:
     name: Build and publish image
-    needs: [test-dashboard, test-simulator-java, test-simulator-python]
+    needs: [test-dashboard, test-simulator-java, test-simulator-python, mlflow-track]
     runs-on: ubuntu-latest
     permissions:
       contents: read

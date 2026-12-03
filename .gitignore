@@ -21,3 +21,9 @@ AMLSim-master/mason-20.zip
 
 # Local assistant settings
 .claude/
+
+# MLflow tracking and model registry artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*

@@ -91,7 +91,8 @@ browser does not stop a workbench, so stop it from the Workbench home page.
 | `assets/` | Screenshots |
 | `AMLSim-master/` | Simulator source (Java and Python) and sample data |
 | `outputs_notebook/` | Tables and figures produced by the notebooks |
-| `tests/` | Dashboard and data-integrity tests |
+| `ml/` | MLflow feature engineering, training, tracking, and scoring |
+| `tests/` | Dashboard, data-integrity, and MLflow pipeline tests |
 | `Dockerfile` | Production image for the dashboard |
 | `.github/workflows/ci-cd.yml` | CI/CD pipeline |
 
@@ -102,6 +103,19 @@ reached ROC-AUC 0.865 in five-fold cross-validation. Reviewing the top 20% of
 ranked accounts covered 74% of labelled accounts. These are retrospective results
 on synthetic labels; see [the validation report](AMLSim_Project_Validation_Report.md).
 
+## MLflow model tracking & versioning
+
+Model experiments and registered versions are tracked with MLflow (`ml/train.py` and `ml/score.py`):
+
+```bash
+pip install -r requirements-ml.txt
+python -m ml.train                 # Logs CV/queue metrics & registers model versions
+python -m ml.score --top-k 15      # Scores accounts using the @champion model version
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+By default, tracking and the model registry use local `sqlite:///mlflow.db` and `mlartifacts/`. Set `MLFLOW_TRACKING_URI` (and optional `MLFLOW_TRACKING_USERNAME` / `MLFLOW_TRACKING_PASSWORD` secrets in GitHub) to point to a remote MLflow server (such as DagsHub).
+
 ## CI/CD pipeline
 
 **Continuous integration (CI)** automatically builds and tests every change.
@@ -110,7 +124,8 @@ and releases it.
 
 ```
 push / pull request
-  ├─ dashboard and data tests
+  ├─ dashboard, data & MLflow tests
+  ├─ MLflow train & model registry
   ├─ simulator tests (Java)          ─┐
   └─ simulator tests (Python)         ├─ all pass
                                       ▼
