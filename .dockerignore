@@ -1,0 +1,7 @@
+# Send only what the Dockerfile copies.
+**
+!Dockerfile
+!requirements-dashboard.txt
+!AMLSim-master/dashboard.py
+!AMLSim-master/LICENSE
+!AMLSim-master/outputs/sample/**
