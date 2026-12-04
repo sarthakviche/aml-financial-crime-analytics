@@ -27,3 +27,7 @@ mlruns/
 mlartifacts/
 mlflow.db
 mlflow.db-*
+
+# Vercel
+.vercel
+.env*

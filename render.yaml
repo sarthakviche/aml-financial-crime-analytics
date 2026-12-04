@@ -1,0 +1,9 @@
+# Render Blueprint: runs the dashboard from the Dockerfile.
+services:
+  - type: web
+    name: aml-financial-crime-analytics
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass

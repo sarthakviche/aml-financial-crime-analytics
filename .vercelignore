@@ -1,0 +1,16 @@
+# Upload only what the Docker build needs.
+/*
+!/Dockerfile
+!/.dockerignore
+!/vercel.json
+!/requirements-dashboard.txt
+!/.streamlit
+!/AMLSim-master
+/AMLSim-master/*
+!/AMLSim-master/dashboard.py
+!/AMLSim-master/dashboard_app
+!/AMLSim-master/LICENSE
+!/AMLSim-master/outputs
+/AMLSim-master/outputs/*
+!/AMLSim-master/outputs/sample
+**/__pycache__

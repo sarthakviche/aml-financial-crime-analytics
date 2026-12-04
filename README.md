@@ -14,6 +14,14 @@ study (five notebooks) and a Streamlit monitoring dashboard, built on the
 
 ![Overview page of the version 2 dashboard](assets/screenshots/v2-overview.png)
 
+## Live deployment
+
+- **Vercel:** https://aml-financial-crime-analytics.vercel.app
+- **Render:** [deploy from this repository](https://render.com/deploy?repo=https://github.com/sarthakviche/aml-financial-crime-analytics) using [render.yaml](render.yaml)
+
+Both build the same `Dockerfile`. Vercel redeploys on every push to `main`;
+the Render blueprint deploys only after the CI checks pass.
+
 ## Features
 
 | Page | What it answers |
